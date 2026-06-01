@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phương Anh Villa Homestay Hồ Bơi - Vũng Tàu</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tropical: {
+                            bg: '#FDF6EC',
+                            terracotta: '#C8833A',
+                            terracottaDark: '#A86A2B',
+                            forest: '#2D5016',
+                            forestLight: '#3E6D20',
+                            darkText: '#1A1208',
+                            warmGray: '#F5EFE6',
+                            leafGold: '#D4AF37'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;750&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* CSS Noise Texture Overlay cho Background */
+        .noise-bg {
+            position: relative;
+        }
+        .noise-bg::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.035;
+            pointer-events: none;
+            z-index: 1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        
+        /* Hiệu ứng đổ bóng nhiều lớp (Premium Soft Shadow) */
+        .premium-shadow {
+            box-shadow: 0 12px 40px -12px rgba(45, 80, 22, 0.08);
+        }
+        .premium-shadow-hover {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .premium-shadow-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px -12px rgba(200, 131, 58, 0.18);
+        }
+        
+        /* Chuyển động mượt mà cho icon xoay nhẹ */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 12s linear infinite;
+        }
+
+        /* Thanh cuộn cao cấp */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF6EC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8833A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2D5016;
+        }
+    </style>
+</head>
+<body class="bg-tropical-bg text-tropical-darkText font-sans noise-bg antialiased selection:bg-tropical-terracotta selection:text-white overflow-x-hidden">
+
+    <!-- BĂNG THÔNG BÁO ƯU ĐÃI NỔI BẬT -->
+    <div class="bg-tropical-forest text-white py-2.5 px-4 text-center text-xs font-semibold tracking-wider z-50 relative shadow-md">
+        ✨ ƯU ĐÃI NGUYÊN CĂN: Miễn phí dàn Karaoke âm thanh đỉnh cao + Bàn Bida chất lượng suốt kỳ nghỉ!
+    </div>
+
+    <!-- THANH MENU ĐIỀU HƯỚNG (NAVBAR) -->
+    <nav class="sticky top-0 z-40 bg-tropical-bg/95 backdrop-blur-md border-b border-tropical-terracotta/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center space-x-2">
+                    <span class="text-tropical-forest"><i data-lucide="palmtree" class="w-8 h-8"></i></span>
+                    <span class="font-serif text-2xl font-bold tracking-wide text-tropical-forest">Phương Anh <span class="text-tropical-terracotta">Villa</span></span>
+                </div>
+                <!-- Menu trên Máy tính -->
+                <div class="hidden lg:flex items-center space-x-8 text-sm font-semibold tracking-wide">
+                    <a href="#about" class="text-tropical-darkText hover:text-tropical-terracotta transition-colors">Về Biệt Thự</a>
+                    <a href="#specs" class="text-tropical-darkText hover:text-tropical-terracotta transition-colors">Thông Số</a>
+                    <a href="#gallery" class="text-tropical-darkText hover:text-tropical-terracotta transition-colors">Hình Ảnh Thực Tế</a>
+                    <a href="#calculator" class="text-tropical-darkText hover:text-tropical-terracotta transition-colors font-semibold text-tropical-forest flex items-center gap-1">
+                        <i data-lucide="calculator" class="w-4 h-4"></i> Tính Chi Phí Thuê
+                    </a>
+                    <a href="#location" class="text-tropical-darkText hover:text-tropical-terracotta transition-colors">Vị Trí</a>
+                    <a href="#contact" class="bg-tropical-terracotta hover:bg-tropical-terracottaDark text-white px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-lg flex items-center gap-2">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i> Đăng Ký Đặt Villa
+                    </a>
+                </div>
+                <!-- Nút bấm Menu trên Di động -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="p-2 text-tropical-forest focus:outline-none" aria-label="Toggle Menu">
+                        <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu rút gọn trên Di động -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-tropical-bg/98 border-b border-tropical-terracotta/10 absolute w-full left-0 transition-all duration-300 shadow-xl px-4 py-6 space-y-4">
+            <a href="#about" class="block text-lg font-medium text-tropical-darkText hover:text-tropical-terracotta" onclick="toggleMenu()">Về Biệt Thự</a>
+            <a href="#specs" class="block text-lg font-medium text-tropical-darkText hover:text-tropical-terracotta" onclick="toggleMenu()">Thông Số</a>
+            <a href="#gallery" class="block text-lg font-medium text-tropical-darkText hover:text-tropical-terracotta" onclick="toggleMenu()">Hình Ảnh Thực Tế</a>
+            <a href="#calculator" class="block text-lg font-medium text-tropical-forest flex items-center gap-2" onclick="toggleMenu()"><i data-lucide="calculator" class="w-5 h-5"></i> Tính Chi Phí Thuê</a>
+            <a href="#location" class="block text-lg font-medium text-tropical-darkText hover:text-tropical-terracotta" onclick="toggleMenu()">Vị Trí</a>
+            <div class="pt-4 border-t border-tropical-terracotta/20">
+                <a href="#contact" class="w-full text-center block bg-tropical-terracotta hover:bg-tropical-terracottaDark text-white px-5 py-3 rounded-full font-medium transition-all" onclick="toggleMenu()">
+                    Đặt Biệt Thự Ngay
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (MÀN HÌNH ĐẦU TIÊN) -->
+    <header class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-16 sm:py-24">
+        <!-- Ảnh nền cao cấp -->
+        <div class="absolute inset-0 z-0">
+            <!-- 🟢 THAY LINK ẢNH NỀN HERO VILLA CỦA BẠN TẠI ĐÂY (Thay thế phần trong src="") -->
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80" alt="Không gian ngoài trời Phương Anh Villa" class="w-full h-full object-cover object-center scale-105 filter brightness-[0.65] contrast-[1.05]" onerror="this.src='https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1920&q=80'">
+            <div class="absolute inset-0 bg-gradient-to-t from-tropical-bg via-transparent to-black/35"></div>
+        </div>
+
+        <!-- Khối nội dung chính giữa -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <div class="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 mb-6">
+                <span class="text-tropical-leafGold"><i data-lucide="award" class="w-4 h-4 fill-current"></i></span>
+                <span class="text-xs font-semibold text-white tracking-widest uppercase">BIỆT THỰ HỒ BƠI NGUYÊN CĂN ĐẲNG CẤP</span>
+            </div>
+            
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7.5xl font-bold tracking-tight text-white mb-6 leading-[1.15]">
+                Phương Anh Villa<br>
+                <span class="italic text-tropical-bg font-normal">Thiên Đường Nghỉ Dưỡng Vũng Tàu</span>
+            </h1>
+            
+            <p class="text-base sm:text-xl text-white/90 max-w-3xl mx-auto mb-10 font-light leading-relaxed">
+                Biệt thự nghỉ dưỡng đỉnh cao rộng <span class="font-semibold text-white">550m²</span> với <span class="font-semibold text-white">06 phòng ngủ sang trọng</span>, bể bơi massage riêng biệt và tiện ích giải trí Bida, Karaoke hiện đại hoàn toàn miễn phí.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contact" class="w-full sm:w-auto bg-tropical-terracotta hover:bg-tropical-terracottaDark text-white px-8 py-4 rounded-full font-medium text-lg transition-all transform hover:scale-105 shadow-xl flex items-center justify-center gap-2">
+                    <i data-lucide="phone-call" class="w-5 h-5"></i> Gọi Ngay: 0975.025.445
+                </a>
+                <a href="#gallery" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm px-8 py-4 rounded-full font-medium text-lg transition-all flex items-center justify-center gap-2">
+                    Xem Ảnh Thực Tế <i data-lucide="images" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Đường sóng thẩm mỹ ngăn cách -->
+        <div class="absolute bottom-0 left-0 right-0 z-25">
+            <svg class="fill-tropical-bg w-full h-12 sm:h-20 translate-y-[2px]" viewBox="0 0 1440 74" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M0,32L120,42.7C240,53,480,75,720,74.7C960,75,1200,53,1320,42.7L1440,32L1440,74L1320,74C1200,74,960,74,720,74C480,74,240,74,120,74L0,74Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- SECTION: THÔNG SỐ VÀNG CỦA VILLA -->
+    <section id="specs" class="py-12 bg-white border-y border-tropical-terracotta/10 relative z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="p-4 border-r border-gray-100 last:border-0">
+                    <span class="text-tropical-terracotta flex justify-center mb-2"><i data-lucide="maximize" class="w-8 h-8"></i></span>
+                    <span class="block text-2xl font-bold text-tropical-forest font-serif">550 m²</span>
+                    <span class="text-xs text-gray-500 uppercase tracking-wider">Diện Tích Sử Dụng</span>
+                </div>
+                <div class="p-4 border-r border-gray-100 last:border-0">
+                    <span class="text-tropical-terracotta flex justify-center mb-2"><i data-lucide="bed-double" class="w-8 h-8"></i></span>
+                    <span class="block text-2xl font-bold text-tropical-forest font-serif">6 Phòng Ngủ</span>
+                    <span class="text-xs text-gray-500 uppercase tracking-wider">8 Giường Lớn (18+ Khách)</span>
+                </div>
+                <div class="p-4 border-r border-gray-100 last:border-0">
+                    <span class="text-tropical-terracotta flex justify-center mb-2"><i data-lucide="waves" class="w-8 h-8"></i></span>
+                    <span class="block text-2xl font-bold text-tropical-forest font-serif">Bể Bơi 40m²</span>
+                    <span class="text-xs text-gray-500 uppercase tracking-wider">Vòi Phun Massage</span>
+                </div>
+                <div class="p-4 last:border-0">
+                    <span class="text-tropical-terracotta flex justify-center mb-2"><i data-lucide="car" class="w-8 h-8"></i></span>
+                    <span class="block text-2xl font-bold text-tropical-forest font-serif">2 - 5 Ô tô</span>
+                    <span class="text-xs text-gray-500 uppercase tracking-wider">Bãi Đậu Xe Rộng Rãi</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: USP / ĐIỂM NỔI BẬT NỔI TRỘI -->
+    <section id="about" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-tropical-terracotta font-serif italic text-xl">Tiện Nghi Vượt Trội</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-tropical-forest mt-2 mb-4">Trải Nghiệm Đẳng Cấp Bản Địa</h2>
+            <p class="text-gray-600 font-light">Phương Anh Villa mang đến một không gian nghỉ ngơi trọn vẹn, tích hợp những dịch vụ giải trí tinh tế và chuyên nghiệp nhất ngay tại Vũng Tàu.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- USP Item -->
+            <div class="bg-white p-8 rounded-2xl premium-shadow premium-shadow-hover border border-tropical-terracotta/5 text-center">
+                <div class="w-14 h-14 bg-tropical-warmGray text-tropical-terracotta rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="gamepad-2" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3 text-tropical-forest">Giải Trí Đỉnh Cao</h3>
+                <p class="text-gray-500 text-sm font-light leading-relaxed">
+                    Trải nghiệm hoàn toàn miễn phí bàn chơi Bida (Billard) chất lượng cao 🎱 cùng dàn âm thanh Karaoke thế hệ mới cực sống động ngay tại phòng khách.
+                </p>
+            </div>
+
+            <!-- USP Item -->
+            <div class="bg-white p-8 rounded-2xl premium-shadow premium-shadow-hover border border-tropical-terracotta/5 text-center">
+                <div class="w-14 h-14 bg-tropical-warmGray text-tropical-forest rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="waves" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3 text-tropical-forest">Hồ Bơi Massage Ngoài Trời</h3>
+                <p class="text-gray-500 text-sm font-light leading-relaxed">
+                    Hồ bơi riêng rộng 40m² trang bị vòi phun massage thư giãn tuyệt vời, bao quanh là khuôn viên xanh mát ngập tràn nắng gió tự nhiên.
+                </p>
+            </div>
+
+            <!-- USP Item -->
+            <div class="bg-white p-8 rounded-2xl premium-shadow premium-shadow-hover border border-tropical-terracotta/5 text-center">
+                <div class="w-14 h-14 bg-tropical-warmGray text-tropical-terracotta rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="utensils" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3 text-tropical-forest">Bếp Hiện Đại & BBQ Ven Hồ</h3>
+                <p class="text-gray-500 text-sm font-light leading-relaxed">
+                    Nhà bếp trang bị đầy đủ dụng cụ nấu nướng cao cấp và gia vị. Có khu sân vườn rộng rãi để tổ chức các bữa tiệc nướng BBQ hấp dẫn cạnh hồ bơi.
+                </p>
+            </div>
+
+            <!-- USP Item -->
+            <div class="bg-white p-8 rounded-2xl premium-shadow premium-shadow-hover border border-tropical-terracotta/5 text-center">
+                <div class="w-14 h-14 bg-tropical-warmGray text-tropical-forest rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="compass" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3 text-tropical-forest">1 Phút Ra Bãi Thùy Vân</h3>
+                <p class="text-gray-500 text-sm font-light leading-relaxed">
+                    Vị trí độc tôn: Chỉ mất đúng 1 phút di chuyển bằng xe ra bãi tắm Thùy Vân lịch thơ mộng và Quảng Trường Bãi Sau sôi động nhộn nhịp.
+                </p>
+            </div>
+
+            <!-- USP Item -->
+            <div class="bg-white p-8 rounded-2xl premium-shadow premium-shadow-hover border border-tropical-terracotta/5 text-center">
+                <div class="w-14 h-14 bg-tropical-warmGray text-tropical-terracotta rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="soup" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3 text-tropical-forest">Nhận Chế Biến Theo Yêu Cầu</h3>
+                <p class="text-gray-500 text-sm font-light leading-relaxed">
+                    Dịch vụ phụ thu ẩm thực tiện lợi: Đặt đầu bếp chế biến các món hải sản thơm ngon theo yêu cầu ngay tại Villa giúp đoàn tận hưởng kỳ nghỉ trọn vẹn.
+                </p>
+            </div>
+
+            <!-- USP Item -->
+            <div class="bg-white p-8 rounded-2xl premium-shadow premium-shadow-hover border border-tropical-terracotta/5 text-center">
+                <div class="w-14 h-14 bg-tropical-warmGray text-tropical-forest rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="flower" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3 text-tropical-forest">Tiện Nghi Đầy Đủ Như Khách Sạn</h3>
+                <p class="text-gray-500 text-sm font-light leading-relaxed">
+                    Chuẩn bị sẵn sàng dầu gội, sữa tắm hương dịu nhẹ, máy sấy tóc hiện đại, khăn tắm trắng mịn cho tất cả các phòng ngủ lớn.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: HÌNH ẢNH THỰC TẾ TRỰC QUAN (GALLERY & LIGHTBOX) -->
+    <section id="gallery" class="py-20 bg-tropical-warmGray/50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-end justify-between mb-12">
+                <div class="max-w-xl">
+                    <span class="text-tropical-terracotta font-serif italic text-xl">Tham Quan Trực Quan</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-tropical-forest mt-2 mb-4">Hình Ảnh Thực Tế Villa</h2>
+                    <p class="text-gray-600 font-light">Chiêm ngưỡng không gian sống động thực tế tại Phương Anh Villa. Nhấn vào bất kỳ hình ảnh nào để xem toàn màn hình.</p>
+                </div>
+                <!-- Bộ lọc hình ảnh -->
+                <div class="mt-6 lg:mt-0 flex flex-wrap gap-2 bg-white p-1.5 rounded-full border border-tropical-terracotta/10 shadow-sm">
+                    <button onclick="filterGallery('all')" id="gal-tab-all" class="gal-tab px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 bg-tropical-forest text-white shadow-sm">Tất cả</button>
+                    <button onclick="filterGallery('pool')" id="gal-tab-pool" class="gal-tab px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 text-gray-600 hover:text-tropical-terracotta">Bể bơi & BBQ</button>
+                    <button onclick="filterGallery('entertainment')" id="gal-tab-entertainment" class="gal-tab px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 text-gray-600 hover:text-tropical-terracotta">Bida & Karaoke</button>
+                    <button onclick="filterGallery('rooms')" id="gal-tab-rooms" class="gal-tab px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 text-gray-600 hover:text-tropical-terracotta">Phòng ngủ & Tắm</button>
+                </div>
+            </div>
+
+            <!-- Grid ảnh Masonry -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 🟢 THAY LINK ẢNH HỒ BƠI CỦA BẠN (Sửa link trong onclick="..." và src="...") -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group cursor-pointer premium-shadow" data-category="pool" onclick="openLightbox('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80', 'Bể bơi riêng rộng 40m² với vòi phun massage đỉnh cao')">
+                    <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=600&q=80" alt="Bể bơi riêng 40m²" class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-tropical-terracotta text-xs font-bold uppercase tracking-widest mb-1">Bể Bơi Ngoài Trời</span>
+                        <h4 class="text-white font-serif text-lg font-bold">Hồ bơi 40m² hiện đại</h4>
+                        <p class="text-white/80 text-xs font-light mt-1">Được trang bị hệ thống vòi phun massage hiện đại cực sảng khoái.</p>
+                    </div>
+                </div>
+
+                <!-- 🟢 THAY LINK ẢNH BÀN BIDA CỦA BẠN (Sửa link trong onclick="..." và src="...") -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group cursor-pointer premium-shadow" data-category="entertainment" onclick="openLightbox('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80', 'Bàn bida chuyên nghiệp đặt cạnh phòng khách')">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80" alt="Bàn bida chuyên nghiệp" class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-tropical-terracotta text-xs font-bold uppercase tracking-widest mb-1">Khu Vực Giải Trí</span>
+                        <h4 class="text-white font-serif text-lg font-bold">Bàn Bida 🎱 Đẳng Cấp</h4>
+                        <p class="text-white/80 text-xs font-light mt-1">Chuẩn mực bàn câu lạc bộ, trang bị đầy đủ cơ và bi chất lượng tốt nhất.</p>
+                    </div>
+                </div>
+
+                <!-- 🟢 THAY LINK ẢNH PHÒNG KHÁCH / KARAOKE CỦA BẠN (Sửa link trong onclick="..." và src="...") -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group cursor-pointer premium-shadow" data-category="entertainment" onclick="openLightbox('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80', 'Phòng khách rộng lớn kết hợp dàn âm thanh Karaoke miễn phí xịn sò')">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80" alt="Phòng khách Karaoke xịn sò" class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-tropical-terracotta text-xs font-bold uppercase tracking-widest mb-1">Phòng Khách Sinh Hoạt</span>
+                        <h4 class="text-white font-serif text-lg font-bold">Dàn Karaoke 🎤 Hiện Đại</h4>
+                        <p class="text-white/80 text-xs font-light mt-1">Phòng sinh hoạt chung rộng lớn, dàn âm thanh chất lượng lọc âm tốt.</p>
+                    </div>
+                </div>
+
+                <!-- 🟢 THAY LINK ẢNH PHÒNG NGỦ CỦA BẠN (Sửa link trong onclick="..." và src="...") -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group cursor-pointer premium-shadow" data-category="rooms" onclick="openLightbox('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80', 'Phòng ngủ lớn tiện nghi sang trọng trang bị chăn ga nệm cao cấp')">
+                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=600&q=80" alt="Phòng ngủ trang bị giường lớn" class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-tropical-terracotta text-xs font-bold uppercase tracking-widest mb-1">Không Gian Phòng Ngủ</span>
+                        <h4 class="text-white font-serif text-lg font-bold">06 phòng ngủ riêng tư ấm cúng</h4>
+                        <p class="text-white/80 text-xs font-light mt-1">Bao gồm 8 giường ngủ lớn sang trọng, hỗ trợ thêm nệm phụ cho đoàn đông.</p>
+                    </div>
+                </div>
+
+                <!-- 🟢 THAY LINK ẢNH GIAN BẾP CỦA BẠN (Sửa link trong onclick="..." và src="...") -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group cursor-pointer premium-shadow" data-category="pool" onclick="openLightbox('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80', 'Gian bếp đầy đủ vật dụng hiện đại và đồ gia vị hoàn toàn miễn phí')">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80" alt="Gian bếp đầy đủ thiết bị nấu nướng" class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-tropical-terracotta text-xs font-bold uppercase tracking-widest mb-1">Ẩm Thực Tự Nấu</span>
+                        <h4 class="text-white font-serif text-lg font-bold">Bếp Tiện Nghi & Sân BBQ</h4>
+                        <p class="text-white/80 text-xs font-light mt-1">Đầy đủ nồi chảo gia vị, không gian sân vườn nướng thịt kế bên hồ bơi.</p>
+                    </div>
+                </div>
+
+                <!-- 🟢 THAY LINK ẢNH NHÀ VỆ SINH CỦA BẠN (Sửa link trong onclick="..." và src="...") -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group cursor-pointer premium-shadow" data-category="rooms" onclick="openLightbox('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80', 'Hệ thống 05 toilet cao cấp, có 01 phòng trang bị bồn tắm nằm thư giãn')">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Hệ thống toilet cao cấp có bồn tắm" class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-tropical-terracotta text-xs font-bold uppercase tracking-widest mb-1">Tiện Nghi Vệ Sinh</span>
+                        <h4 class="text-white font-serif text-lg font-bold">05 Phòng Toilets Hiện Đại</h4>
+                        <p class="text-white/80 text-xs font-light mt-1">Đầy đủ khăn tắm trắng mịn màng, sữa tắm, dầu gội và máy sấy tóc.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: BỘ TÍNH CHI PHÍ VILLA DYNAMIC CALCULATOR (WHOLE VILLA RENTAL) -->
+    <section id="calculator" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl premium-shadow overflow-hidden border border-tropical-terracotta/10">
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+                <!-- Bên Trái: Form tùy chọn -->
+                <div class="p-8 sm:p-12 lg:border-r border-tropical-warmGray">
+                    <span class="text-tropical-terracotta font-serif italic text-lg">Ước Tính Chi Phí</span>
+                    <h2 class="font-serif text-3xl font-bold text-tropical-forest mt-1 mb-2">Tính Giá Thuê Toàn Căn</h2>
+                    <p class="text-gray-500 text-sm font-light mb-8">Phương Anh Villa áp dụng khung giá thuê nguyên căn siêu hấp dẫn cho đoàn gia đình, hội nhóm bạn bè tối đa 18 người lớn kèm trẻ em.</p>
+                    
+                    <div class="space-y-6">
+                        <!-- Chọn ngày thuê -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">1. Chọn thời điểm nghỉ dưỡng</label>
+                            <select id="calc-day-type" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-tropical-bg/30 text-gray-800 focus:outline-none focus:ring-2 focus:ring-tropical-terracotta/50 focus:border-tropical-terracotta transition-all" onchange="calculateTotal()">
+                                <option value="4500000" selected>Ngày thường trong tuần (Thứ 2 - Thứ 5: 4.500.000đ/đêm)</option>
+                                <option value="6500000">Ngày cuối tuần (Thứ 6 - Chủ Nhật: 6.500.000đ/đêm)</option>
+                            </select>
+                        </div>
+
+                        <!-- Chọn đêm ở -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">2. Số đêm lưu trú tại Villa</label>
+                            <div class="flex items-center space-x-4">
+                                <button onclick="adjustNights(-1)" class="w-12 h-12 rounded-xl bg-tropical-warmGray hover:bg-tropical-terracotta/10 text-tropical-forest flex items-center justify-center font-bold text-xl transition-all">-</button>
+                                <span id="calc-nights-display" class="font-bold text-xl w-12 text-center text-tropical-forest">1</span>
+                                <button onclick="adjustNights(1)" class="w-12 h-12 rounded-xl bg-tropical-warmGray hover:bg-tropical-terracotta/10 text-tropical-forest flex items-center justify-center font-bold text-xl transition-all">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Dịch vụ kèm theo -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">3. Đăng ký dịch vụ trải nghiệm (Tùy chọn)</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="flex items-center p-3.5 rounded-xl border border-gray-100 bg-tropical-bg/20 cursor-pointer hover:border-tropical-terracotta/30 transition-all">
+                                    <input type="checkbox" id="service-chef" value="1000000" class="w-4 h-4 text-tropical-terracotta focus:ring-tropical-terracotta border-gray-300 rounded" onchange="calculateTotal()">
+                                    <div class="ml-3">
+                                        <p class="text-sm font-medium text-gray-700">Đầu bếp chế biến hải sản</p>
+                                        <p class="text-xs text-gray-400">+1.000.000đ/ngày</p>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-center p-3.5 rounded-xl border border-gray-100 bg-tropical-bg/20 cursor-pointer hover:border-tropical-terracotta/30 transition-all">
+                                    <input type="checkbox" id="service-mattress" value="250000" class="w-4 h-4 text-tropical-terracotta focus:ring-tropical-terracotta border-gray-300 rounded" onchange="calculateTotal()">
+                                    <div class="ml-3">
+                                        <p class="text-sm font-medium text-gray-700">Thêm 01 nệm phụ lớn</p>
+                                        <p class="text-xs text-gray-400">+250.000đ/bộ</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bên Phải: Tóm tắt hóa đơn -->
+                <div class="bg-tropical-forest text-white p-8 sm:p-12 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-6 border-b border-white/10">
+                            <span class="font-serif text-2xl font-bold">Báo Giá Ước Tính</span>
+                            <i data-lucide="receipt" class="w-7 h-7 text-tropical-terracotta"></i>
+                        </div>
+
+                        <div class="py-6 space-y-4 text-sm font-light">
+                            <div class="flex justify-between">
+                                <span class="text-white/75">Hạng mục thuê:</span>
+                                <span class="font-semibold text-white">Thuê Nguyên Căn Villa (550m²)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-white/75">Đơn giá loại ngày:</span>
+                                <span id="invoice-day-price" class="font-semibold text-white">4.500.000đ / đêm</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-white/75">Thời lượng:</span>
+                                <span id="invoice-nights" class="font-semibold text-white">1 đêm</span>
+                            </div>
+                            <div class="flex justify-between hidden" id="invoice-extra-chef-row">
+                                <span class="text-white/75">Chế biến thức ăn theo yêu cầu:</span>
+                                <span class="font-semibold text-white">+1.000.000đ</span>
+                            </div>
+                            <div class="flex justify-between hidden" id="invoice-extra-mattress-row">
+                                <span class="text-white/75">Nệm phụ thêm:</span>
+                                <span class="font-semibold text-white">+250.000đ</span>
+                            </div>
+                            
+                            <div id="invoice-discount-row" class="flex justify-between text-emerald-350 font-semibold hidden">
+                                <span>Khuyến mại ở dài ngày (Đăng ký từ 3 đêm - 10%):</span>
+                                <span id="invoice-discount-val" class="text-emerald-400">-0đ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-white/10">
+                        <div class="flex items-baseline justify-between mb-6">
+                            <span class="text-lg font-medium">Tổng ước tính:</span>
+                            <span id="invoice-total" class="text-3xl sm:text-4xl font-bold text-tropical-terracotta">4.500.000đ</span>
+                        </div>
+                        <button onclick="applyCalculatorToForm()" class="w-full bg-white text-tropical-forest hover:bg-tropical-bg py-4 rounded-full font-bold transition-all shadow-md flex items-center justify-center gap-2">
+                            Áp dụng thông tin đặt phòng <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: ĐÁNH GIÁ THỰC TẾ -->
+    <section class="py-20 bg-tropical-warmGray/30 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-tropical-terracotta font-serif italic text-xl">Đánh Giá Từ Khách Hàng</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-tropical-forest mt-2">Trải Nghiệm Đáng Nhớ</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card review 1 -->
+                <div class="bg-white p-8 rounded-3xl premium-shadow border border-tropical-terracotta/5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-1 text-tropical-leafGold mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-gray-600 font-light italic mb-6 leading-relaxed">
+                            "Villa thực sự quá rộng và sạch sẽ! Cả đoàn 15 người của chúng tôi ở vô cùng thoải mái. Hồ bơi vòi phun massage cực đã, các anh đàn ông thì mê nhất là bàn bida."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-tropical-terracotta/20 text-tropical-terracotta font-bold flex items-center justify-center text-sm">
+                            MH
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-tropical-forest">Trần Minh Hùng</h4>
+                            <p class="text-xs text-gray-400">Đại gia đình 16 người lớn</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card review 2 -->
+                <div class="bg-white p-8 rounded-3xl premium-shadow border border-tropical-terracotta/5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-1 text-tropical-leafGold mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-gray-600 font-light italic mb-6 leading-relaxed">
+                            "Vị trí quá tiện lợi, đi xe vèo cái ra bãi tắm Thùy Vân. Chúng tôi có đặt dịch vụ phụ thu nhờ nấu cơm hải sản tại Villa, đầu bếp nấu siêu ngon và trình bày đẹp."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-tropical-forest/20 text-tropical-forest font-bold flex items-center justify-center text-sm">
+                            KT
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-tropical-forest">Nguyễn Khánh Trang</h4>
+                            <p class="text-xs text-gray-400">Hội nhóm bạn cũ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card review 3 -->
+                <div class="bg-white p-8 rounded-3xl premium-shadow border border-tropical-terracotta/5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-1 text-tropical-leafGold mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-gray-600 font-light italic mb-6 leading-relaxed">
+                            "Mọi ngóc ngách bếp núc của biệt thự đều đầy đủ dụng cụ hiện đại. Buổi tối nướng BBQ ngoài trời cạnh hồ bơi, vừa hát Karaoke vừa chơi bida cực kỳ đáng tiền!"
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-tropical-terracotta/20 text-tropical-terracotta font-bold flex items-center justify-center text-sm">
+                            QD
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-tropical-forest">Quốc Duy</h4>
+                            <p class="text-xs text-gray-400">Sinh nhật công ty</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: BẢN ĐỒ & TIẾP CẬN THỰC TẾ -->
+    <section id="location" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl overflow-hidden premium-shadow border border-tropical-terracotta/5 grid grid-cols-1 lg:grid-cols-12">
+            <!-- Bản đồ -->
+            <div class="lg:col-span-7 h-96 lg:h-full min-h-[380px] relative">
+                <iframe 
+                    class="absolute inset-0 w-full h-full border-0" 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3924.423985790589!2d107.0945892!3d10.3479532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31756fbc8a23d9b1%3A0xc34ba99b24bfa009!2zRi84IFRow6FpIFbEg24gTHVuZywgUGjGsOG7nW5nIDIsIFRow6BuaCBwaOG7kSBWxaluZyBUw6B1LCBCw6AgUuG7i2EgLSBWxaluZyBUw6B1LCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <!-- Chỉ dẫn đường đi -->
+            <div class="lg:col-span-5 p-8 sm:p-12 bg-tropical-warmGray/40 flex flex-col justify-center">
+                <span class="text-tropical-terracotta font-serif italic text-lg">Chào Đón Bạn Ghé Chơi</span>
+                <h3 class="font-serif text-3xl font-bold text-tropical-forest mt-1 mb-6">Đường Đi & Liên Kết Vị Trí</h3>
+                
+                <div class="space-y-6 text-sm">
+                    <div class="flex items-start space-x-3">
+                        <div class="mt-1 text-tropical-terracotta"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-base text-tropical-forest">Tọa độ Phương Anh Villa</h4>
+                            <p class="text-gray-600 mt-1">F8 Thái Văn Lung, Phường Vũng Tàu (Phường 2), Thành phố Vũng Tàu, Việt Nam</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <div class="mt-1 text-tropical-forest"><i data-lucide="navigation" class="w-5 h-5"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-base text-tropical-forest">Siêu Gần Bãi Tắm & Quảng Trường</h4>
+                            <p class="text-gray-600 mt-1">Đúng 1 phút đi xe ra bãi tắm Thùy Vân lãng mạn và Quảng Trường Bãi Sau nhộn nhịp. Cực gần Bãi Trước, Lotte Mart, Chợ hải sản, Nhà hàng ẩm thực địa phương và các tiệm Bánh bông lan nổi tiếng.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <div class="mt-1 text-tropical-terracotta"><i data-lucide="clock" class="w-5 h-5"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-base text-tropical-forest">Khung Giờ Quy Định</h4>
+                            <p class="text-gray-600 mt-1">Check-in nhận phòng từ <b>14:00 PM</b> và check-out bàn giao biệt thự trước <b>12:00 PM</b> trưa hôm sau.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: ĐĂNG KÝ VÀ LIÊN HỆ ĐẶT VILLA -->
+    <section id="contact" class="bg-tropical-forest text-white py-20 relative overflow-hidden">
+        <div class="absolute -top-12 -left-12 w-64 h-64 rounded-full bg-white/5 blur-3xl"></div>
+        <div class="absolute -bottom-12 -right-12 w-64 h-64 rounded-full bg-tropical-terracotta/20 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Nội dung liên hệ -->
+                <div class="lg:col-span-5">
+                    <span class="text-tropical-terracotta font-serif italic text-xl">Đừng Bỏ Lỡ Không Gian Mơ Ước</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 mb-6 leading-tight">Giữ Chỗ Sớm Cho Gia Đình Bạn</h2>
+                    <p class="text-white/80 font-light mb-8 leading-relaxed">
+                        Hãy gửi thông tin đăng ký nhanh hoặc liên hệ trực tiếp cho quản lý Villa. Chúng tôi sẽ gọi lại ngay lập tức để hướng dẫn quy trình đặt phòng nhanh gọn nhất!
+                    </p>
+
+                    <div class="space-y-4">
+                        <a href="tel:0975025445" class="flex items-center space-x-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+                            <div class="w-10 h-10 bg-tropical-terracotta rounded-full flex items-center justify-center text-white"><i data-lucide="phone" class="w-5 h-5"></i></div>
+                            <div>
+                                <p class="text-xs text-white/50">Gọi quản lý Villa trực tiếp</p>
+                                <p class="font-bold text-base">0975.025.445</p>
+                            </div>
+                        </a>
+
+                        <a href="https://zalo.me/0975025445" target="_blank" class="flex items-center space-x-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+                            <div class="w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center text-white"><i data-lucide="message-circle" class="w-5 h-5"></i></div>
+                            <div>
+                                <p class="text-xs text-white/50">Kết nối tư vấn Zalo miễn phí</p>
+                                <p class="font-bold text-base">Zalo: 0975.025.445</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Biểu mẫu đăng ký đặt biệt thự -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white text-tropical-darkText p-8 sm:p-10 rounded-3xl premium-shadow">
+                        <h3 class="font-serif text-2xl font-bold text-tropical-forest mb-6">Thông Tin Đăng Ký Đặt Villa</h3>
+                        
+                        <form id="booking-form" onsubmit="handleBookingSubmit(event)">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Họ Tên Quý Khách *</label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><i data-lucide="user" class="w-4 h-4"></i></span>
+                                        <input type="text" id="guest-name" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-tropical-bg/20 text-gray-800 focus:outline-none focus:ring-2 focus:ring-tropical-terracotta focus:border-transparent transition-all" placeholder="Ví dụ: Nguyễn Văn A">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Số Điện Thoại / Zalo *</label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><i data-lucide="smartphone" class="w-4 h-4"></i></span>
+                                        <input type="tel" id="guest-phone" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-tropical-bg/20 text-gray-800 focus:outline-none focus:ring-2 focus:ring-tropical-terracotta focus:border-transparent transition-all" placeholder="Ví dụ: 0975025445">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Ngày Nhận Phòng (Check-In) *</label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><i data-lucide="calendar" class="w-4 h-4"></i></span>
+                                        <input type="date" id="guest-checkin" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-tropical-bg/20 text-gray-800 focus:outline-none focus:ring-2 focus:ring-tropical-terracotta focus:border-transparent transition-all">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Số Đêm Ở Lại *</label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><i data-lucide="moon" class="w-4 h-4"></i></span>
+                                        <input type="number" id="guest-nights" min="1" max="30" value="1" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-tropical-bg/20 text-gray-800 focus:outline-none focus:ring-2 focus:ring-tropical-terracotta focus:border-transparent transition-all">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Thời Điểm Lưu Trú *</label>
+                                    <select id="guest-day-type" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-tropical-bg/20 text-gray-800 focus:outline-none focus:ring-2 focus:ring-tropical-terracotta focus:border-transparent transition-all">
+                                        <option value="4500000">Ngày thường trong tuần</option>
+                                        <option value="6500000">Ngày cuối tuần (T6 - CN)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Ước tính số lượng khách *</label>
+                                    <input type="text" id="guest-qty" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-tropical-bg/20 text-gray-800 focus:outline-none focus:ring-2 focus:ring-tropical-terracotta focus:border-transparent transition-all" placeholder="Ví dụ: 12 người lớn, 3 em bé">
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Ghi chú yêu cầu thêm (Ví dụ: Chế biến hải sản, nệm thêm,...)</label>
+                                <textarea id="guest-notes" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-tropical-bg/20 text-gray-800 focus:outline-none focus:ring-2 focus:ring-tropical-terracotta focus:border-transparent transition-all" placeholder="Ví dụ: Cần đặt 1 đầu bếp nấu buổi tối ngày nhận phòng..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-tropical-terracotta hover:bg-tropical-terracottaDark text-white py-4 rounded-xl font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i> Gửi Đăng Ký Giữ Chỗ
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CHÂN TRANG -->
+    <footer class="bg-tropical-darkText text-white/60 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2 text-white">
+                        <span class="text-tropical-terracotta"><i data-lucide="palmtree" class="w-7 h-7"></i></span>
+                        <span class="font-serif text-xl font-bold tracking-wide text-white">Phương Anh Villa</span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-gray-400">
+                        Mang đến cho quý lữ khách và gia đình những trải nghiệm vui chơi, nghỉ ngơi, ẩm thực và giải trí đỉnh cao nhất giữa lòng Vũng Tàu thơ mộng.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-serif text-lg font-bold mb-4">Danh mục chính</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition-colors">Về Biệt Thự</a></li>
+                        <li><a href="#specs" class="hover:text-white transition-colors">Thông Số Chi Tiết</a></li>
+                        <li><a href="#gallery" class="hover:text-white transition-colors">Hình Ảnh Thực Tế</a></li>
+                        <li><a href="#calculator" class="hover:text-white transition-colors">Bộ Tính Chi Phí</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-serif text-lg font-bold mb-4">Liên hệ chính thức</h4>
+                    <p class="text-xs leading-relaxed space-y-1 text-gray-400">
+                        <span>📍 Địa chỉ: F8 Thái Văn Lung, Vũng Tàu</span><br>
+                        <span>📞 Hotline quản lý: 0975.025.445</span><br>
+                        <span>💬 Hỗ trợ nhanh: Liên hệ trực tiếp qua Zalo</span>
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-serif text-lg font-bold mb-4">Kết nối mạng xã hội</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-tropical-terracotta hover:text-white transition-all text-white/75" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-tropical-terracotta hover:text-white transition-all text-white/75" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    </div>
+                    <p class="text-[10px] text-white/40">© 2026 Phương Anh Villa Vũng Tàu. Bảo lưu toàn bộ quyền.</p>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 text-center text-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p>Thiết kế bởi <span class="text-tropical-terracotta font-semibold">EliteApp Architect PRO</span></p>
+                <button onclick="toggleAdminPanel()" class="text-[11px] text-white/35 hover:text-tropical-terracotta underline cursor-pointer transition-colors">
+                    🔑 Quản Lý Đơn Lượt Đăng Ký (Admin Panel Ẩn)
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE GALLERY LIGHTBOX / MODAL PHÓNG TO HÌNH ẢNH TRỰC QUAN -->
+    <div id="lightbox" class="fixed inset-0 bg-black/90 z-[70] hidden flex flex-col justify-center items-center p-4" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white hover:text-tropical-terracotta p-2 transition-colors" onclick="closeLightbox()">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <div class="max-w-4xl w-full max-h-[75vh] flex justify-center items-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Villa Zoomed View" class="max-w-full max-h-full rounded-xl object-contain premium-shadow">
+        </div>
+        <p id="lightbox-caption" class="text-white text-center mt-6 max-w-xl text-sm font-light leading-relaxed px-4"></p>
+    </div>
+
+    <!-- HỆ THỐNG TOAST KHÔNG SỬ DỤNG ALERT -->
+    <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-3 max-w-sm w-full"></div>
+
+    <!-- HỘP THOẠI XÁC NHẬN TÙY BIẾN (CUSTOM CONFIRMATION MODAL) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center hidden p-4">
+        <div class="bg-white text-tropical-darkText w-full max-w-md rounded-2xl premium-shadow p-6 relative">
+            <h4 class="font-serif text-xl font-bold text-tropical-forest mb-3 flex items-center gap-2">
+                <i data-lucide="alert-circle" class="text-rose-500 w-5 h-5"></i> Xác nhận xóa hành động?
+            </h4>
+            <p id="confirm-message" class="text-sm text-gray-500 mb-6 font-light">Bạn có chắc chắn muốn thực hiện hành động này không? Dữ liệu đã xóa sẽ không thể phục hồi.</p>
+            <div class="flex justify-end gap-3">
+                <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm transition-all">
+                    Hủy bỏ
+                </button>
+                <button id="confirm-accept-btn" class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm transition-all shadow-md">
+                    Xác nhận xóa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN CONSOLE DIALOG (ẨN) -->
+    <div id="admin-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white text-tropical-darkText w-full max-w-4xl rounded-3xl premium-shadow overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="bg-tropical-forest text-white p-6 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="layout-dashboard" class="w-6 h-6 text-tropical-terracotta animate-pulse"></i>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold">Bảng Quản Lý Villa Phương Anh</h3>
+                        <p class="text-xs text-white/60">Quản lý và thống kê nhanh danh sách các đoàn đăng ký nghỉ dưỡng</p>
+                    </div>
+                </div>
+                <button onclick="toggleAdminPanel()" class="p-2 hover:bg-white/10 rounded-lg transition-all text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Thống kê doanh thu và đơn đặt -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-6 bg-tropical-warmGray/30 border-b border-gray-100">
+                <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center space-x-3">
+                    <div class="p-3 bg-blue-50 text-blue-600 rounded-lg"><i data-lucide="list-filter" class="w-5 h-5"></i></div>
+                    <div>
+                        <p class="text-xs text-gray-400 font-semibold">Tổng lượt đặt phòng</p>
+                        <p id="stat-total" class="text-lg font-bold text-tropical-forest">0</p>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center space-x-3">
+                    <div class="p-3 bg-amber-50 text-amber-600 rounded-lg"><i data-lucide="clock" class="w-5 h-5"></i></div>
+                    <div>
+                        <p class="text-xs text-gray-400 font-semibold">Chờ xác nhận gọi</p>
+                        <p id="stat-pending" class="text-lg font-bold text-tropical-forest">0</p>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-center space-x-3">
+                    <div class="p-3 bg-emerald-50 text-emerald-600 rounded-lg"><i data-lucide="dollar-sign" class="w-5 h-5"></i></div>
+                    <div>
+                        <p class="text-xs text-gray-400 font-semibold">Doanh thu dự kiến</p>
+                        <p id="stat-revenue" class="text-lg font-bold text-tropical-forest">0đ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khu vực danh sách phòng -->
+            <div class="p-6 overflow-y-auto flex-grow">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-sm font-semibold text-tropical-forest flex items-center gap-1">
+                        <i data-lucide="users-2" class="w-4 h-4"></i> Đoàn Đăng Ký Trực Tuyến
+                    </span>
+                    <button onclick="promptClearAllBookings()" class="text-xs text-red-500 hover:text-red-700 hover:underline flex items-center gap-1 font-semibold">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Reset toàn bộ dữ liệu mẫu
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-gray-100">
+                    <table class="min-w-full divide-y divide-gray-100 text-left text-sm">
+                        <thead class="bg-gray-50 text-gray-500 text-xs uppercase font-semibold">
+                            <tr>
+                                <th class="px-6 py-3">Đại diện đoàn</th>
+                                <th class="px-6 py-3">Chi tiết khách</th>
+                                <th class="px-6 py-3 text-center">Đêm</th>
+                                <th class="px-6 py-3">Giá Trị</th>
+                                <th class="px-6 py-3">Trạng thái</th>
+                                <th class="px-6 py-3">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body" class="divide-y divide-gray-100 bg-white">
+                            <!-- Trạng thái trống -->
+                            <tr id="admin-empty-state">
+                                <td colspan="6" class="px-6 py-10 text-center text-gray-400">
+                                    <div class="flex flex-col items-center justify-center">
+                                        <i data-lucide="folder-open" class="w-10 h-10 mb-2 text-gray-300"></i>
+                                        Chưa có thông tin lượt phòng mới đăng ký. Hãy đăng ký đặt thử bên ngoài!
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Đóng -->
+            <div class="bg-gray-50 p-4 border-t border-gray-100 flex justify-end">
+                <button onclick="toggleAdminPanel()" class="bg-tropical-forest hover:bg-tropical-forestLight text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-all">
+                    Đóng Bảng Quản Trị
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NÚT BẤM ADMIN FLOATING -->
+    <div class="fixed bottom-6 right-6 z-45">
+        <button onclick="toggleAdminPanel()" class="w-12 h-12 bg-tropical-terracotta hover:bg-tropical-terracottaDark text-white rounded-full flex items-center justify-center premium-shadow transition-transform hover:scale-110" title="Bảng quản lý Admin">
+            <i data-lucide="settings" class="w-6 h-6 animate-spin-slow"></i>
+        </button>
+    </div>
+
+    <!-- SCRIPT LOGIC VẬN HÀNH TOÀN DIỆN -->
+    <script>
+        // Khởi tạo và liên kết các biểu tượng
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initDatabase();
+            calculateTotal();
+            
+            // Thiết lập giá trị mặc định cho ô Input Date ngày nhận phòng là ngày hôm nay
+            const checkinInput = document.getElementById('guest-checkin');
+            if (checkinInput) {
+                const today = new Date().toISOString().split('T')[0];
+                checkinInput.value = today;
+            }
+        });
+
+        // 1. MENU DI ĐỘNG (TOGGLE DRAWER)
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const isHidden = menu.classList.contains('hidden');
+
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                menu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        // 2. BỘ LỌC HÌNH ẢNH TRONG GALLERY
+        function filterGallery(category) {
+            const tabs = document.querySelectorAll('.gal-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-tropical-forest', 'text-white', 'shadow-sm');
+                tab.classList.add('text-gray-600', 'hover:text-tropical-terracotta');
+            });
+
+            const activeTab = document.getElementById(`gal-tab-${category}`);
+            activeTab.classList.remove('text-gray-600', 'hover:text-tropical-terracotta');
+            activeTab.classList.add('bg-tropical-forest', 'text-white', 'shadow-sm');
+
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. HIỂN THỊ LIGHTBOX TRỰC QUAN CHO HÌNH ẢNH
+        function openLightbox(imgSrc, captionText) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+
+            lightboxImg.src = imgSrc;
+            lightboxCaption.innerText = captionText;
+            lightbox.classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+        }
+
+        // 4. BỘ DYNAMIC CALCULATOR CHUYỂN ĐỘNG (TÍNH GIÁ VILLA TOÀN CĂN)
+        let nightsCount = 1;
+
+        function adjustNights(change) {
+            const display = document.getElementById('calc-nights-display');
+            let newNights = nightsCount + change;
+            if (newNights >= 1 && newNights <= 30) {
+                nightsCount = newNights;
+                display.innerText = nightsCount;
+                calculateTotal();
+            }
+        }
+
+        function calculateTotal() {
+            const dayTypeSelect = document.getElementById('calc-day-type');
+            const basePrice = parseInt(dayTypeSelect.value);
+            
+            const chefChecked = document.getElementById('service-chef').checked;
+            const mattressChecked = document.getElementById('service-mattress').checked;
+            
+            let baseTotal = basePrice * nightsCount;
+            let chefPrice = chefChecked ? 1000000 * nightsCount : 0;
+            let mattressPrice = mattressChecked ? 250000 * nightsCount : 0;
+            
+            // Khuyến mãi thuê từ 3 đêm trở lên (Giảm 10%)
+            let discount = 0;
+            if (nightsCount >= 3) {
+                discount = Math.round(baseTotal * 0.1);
+            }
+            
+            let finalTotal = baseTotal + chefPrice + mattressPrice - discount;
+
+            // Cập nhật giao diện hóa đơn
+            document.getElementById('invoice-day-price').innerText = basePrice.toLocaleString('vi-VN') + "đ / đêm";
+            document.getElementById('invoice-nights').innerText = nightsCount + " đêm";
+            
+            const chefRow = document.getElementById('invoice-extra-chef-row');
+            if(chefChecked) {
+                chefRow.classList.remove('hidden');
+                chefRow.querySelector('span:last-child').innerText = "+" + chefPrice.toLocaleString('vi-VN') + "đ";
+            } else {
+                chefRow.classList.add('hidden');
+            }
+
+            const mattressRow = document.getElementById('invoice-extra-mattress-row');
+            if(mattressChecked) {
+                mattressRow.classList.remove('hidden');
+                mattressRow.querySelector('span:last-child').innerText = "+" + mattressPrice.toLocaleString('vi-VN') + "đ";
+            } else {
+                mattressRow.classList.add('hidden');
+            }
+
+            const discountRow = document.getElementById('invoice-discount-row');
+            if(discount > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('invoice-discount-val').innerText = "-" + discount.toLocaleString('vi-VN') + "đ";
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            document.getElementById('invoice-total').innerText = finalTotal.toLocaleString('vi-VN') + "đ";
+            return finalTotal;
+        }
+
+        function applyCalculatorToForm() {
+            const dayTypeSelect = document.getElementById('calc-day-type');
+            
+            document.getElementById('guest-nights').value = nightsCount;
+            document.getElementById('guest-day-type').value = dayTypeSelect.value;
+            
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            showToast('Đã áp dụng thông tin số đêm và mức giá phòng dự tính vào biểu mẫu đăng ký bên dưới!', 'success');
+        }
+
+        // 5. CƠ SỞ DỮ LIỆU NỘI BỘ (LOCALSTORAGE)
+        const STORAGE_KEY = 'lavista_homestay_bookings';
+
+        function initDatabase() {
+            if (!localStorage.getItem(STORAGE_KEY)) {
+                const sampleBookings = [
+                    {
+                        id: 'B-809',
+                        name: 'Đoàn anh Phạm Hữu Nghĩa',
+                        phone: '0913887766',
+                        checkin: '2026-06-15',
+                        nights: 2,
+                        dayTypePrice: 4500000, // Ngày thường
+                        qty: '15 người lớn, 2 em bé',
+                        notes: 'Đặt đầu bếp hỗ trợ tiệc sinh nhật tối ngày đầu tiên.',
+                        calculatedPrice: 10000000, // 2 đêm ngày thường + đầu bếp nấu nướng
+                        date: new Date(Date.now() - 3600000 * 4).toLocaleString('vi-VN'),
+                        status: 'Đã liên hệ'
+                    },
+                    {
+                        id: 'B-808',
+                        name: 'Chị Hoàng Thụy Vy',
+                        phone: '0979456789',
+                        checkin: '2026-06-20',
+                        nights: 1,
+                        dayTypePrice: 6500000, // Cuối tuần
+                        qty: '18 người lớn',
+                        notes: 'Lấy thêm 1 nệm phụ và mượn thêm than nướng BBQ.',
+                        calculatedPrice: 6750000, // 1 đêm cuối tuần + 1 nệm phụ
+                        date: new Date(Date.now() - 3600000 * 9).toLocaleString('vi-VN'),
+                        status: 'Đang chờ'
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(sampleBookings));
+            }
+            renderAdminTable();
+        }
+
+        // 6. TOAST THÔNG BÁO SIÊU MƯỢT
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = 'bg-emerald-50 text-emerald-800 border-emerald-100';
+            let icon = 'check-circle';
+            
+            if (type === 'error') {
+                bgClass = 'bg-rose-50 text-rose-800 border-rose-100';
+                icon = 'alert-triangle';
+            } else if (type === 'info') {
+                bgClass = 'bg-amber-50 text-amber-800 border-amber-100';
+                icon = 'info';
+            }
+
+            toast.className = `p-4 rounded-2xl border ${bgClass} premium-shadow flex items-start space-x-3 transition-all duration-300 transform translate-y-2 opacity-0 z-50`;
+            toast.innerHTML = `
+                <i data-lucide="${icon}" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                <div class="flex-grow text-xs font-semibold leading-relaxed">${message}</div>
+                <button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-gray-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        // 7. XỬ LÝ BIỂU MẪU ĐĂNG KÝ VILLA
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('guest-name').value;
+            const phone = document.getElementById('guest-phone').value;
+            const checkin = document.getElementById('guest-checkin').value;
+            const nights = parseInt(document.getElementById('guest-nights').value);
+            const dayTypePrice = parseInt(document.getElementById('guest-day-type').value);
+            const qty = document.getElementById('guest-qty').value;
+            const notes = document.getElementById('guest-notes').value;
+
+            // Ước tính mức chi phí dựa trên lựa chọn
+            let baseTotal = dayTypePrice * nights;
+            let discount = 0;
+            if (nights >= 3) {
+                discount = Math.round(baseTotal * 0.1);
+            }
+            let estimatedPrice = baseTotal - discount;
+
+            const newBooking = {
+                id: 'B-' + Math.floor(100 + Math.random() * 900),
+                name,
+                phone,
+                checkin,
+                nights,
+                dayTypePrice,
+                qty,
+                notes,
+                calculatedPrice: estimatedPrice,
+                date: new Date().toLocaleString('vi-VN'),
+                status: 'Đang chờ'
+            };
+
+            const bookings = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            bookings.unshift(newBooking);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+
+            document.getElementById('booking-form').reset();
+            
+            showToast(`Chào <b>${name}</b>! Đăng ký của bạn đã được Phương Anh Villa tiếp nhận. Quản lý sẽ liên hệ trực tiếp cho bạn qua số điện thoại <b>${phone}</b> trong vòng 5 phút!`, 'success');
+            renderAdminTable();
+        }
+
+        // 8. BỘ CHỨC NĂNG QUẢN TRỊ TRỰC QUAN (ADMIN CONSOLE)
+        function toggleAdminPanel() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                renderAdminTable();
+            }
+        }
+
+        function renderAdminTable() {
+            const bookings = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            const tbody = document.getElementById('admin-table-body');
+            const emptyState = document.getElementById('admin-empty-state');
+
+            let pendingCount = 0;
+            let totalRevenue = 0;
+
+            const rows = tbody.querySelectorAll('tr:not(#admin-empty-state)');
+            rows.forEach(row => row.remove());
+
+            if (bookings.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                
+                bookings.forEach((booking) => {
+                    if (booking.status === 'Đang chờ') pendingCount++;
+                    if (booking.status !== 'Đã hủy') {
+                        totalRevenue += booking.calculatedPrice;
+                    }
+
+                    let badgeClass = 'bg-amber-100 text-amber-800';
+                    if (booking.status === 'Đã liên hệ') badgeClass = 'bg-emerald-100 text-emerald-800';
+                    if (booking.status === 'Đã hủy') badgeClass = 'bg-gray-100 text-gray-500';
+
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-gray-50/50 transition-colors";
+                    tr.innerHTML = `
+                        <td class="px-6 py-4">
+                            <p class="font-bold text-tropical-forest">${booking.name}</p>
+                            <p class="text-xs text-gray-400 font-medium">${booking.phone}</p>
+                            ${booking.notes ? `<p class="text-[11px] text-amber-700 bg-amber-50 rounded px-2 py-1 mt-1 font-light italic border border-amber-100/30">"${booking.notes}"</p>` : ''}
+                        </td>
+                        <td class="px-6 py-4">
+                            <p class="text-xs text-gray-600 font-semibold">Khách: ${booking.qty}</p>
+                            <p class="text-[11px] text-gray-400">Ngày nhận: ${booking.checkin}</p>
+                        </td>
+                        <td class="px-6 py-4 text-center text-gray-600 font-bold">${booking.nights}</td>
+                        <td class="px-6 py-4 font-bold text-tropical-terracotta">${booking.calculatedPrice.toLocaleString('vi-VN')}đ</td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeClass}">
+                                ${booking.status}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex gap-1">
+                                <button onclick="updateStatus('${booking.id}', 'Đã liên hệ')" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all" title="Xác nhận liên hệ">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="updateStatus('${booking.id}', 'Đã hủy')" class="p-1.5 text-gray-400 hover:bg-gray-100 rounded-lg transition-all" title="Hủy bỏ">
+                                    <i data-lucide="ban" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="promptDeleteBooking('${booking.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg transition-all" title="Xóa">
+                                    <i data-lucide="trash" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById('stat-total').innerText = bookings.length;
+            document.getElementById('stat-pending').innerText = pendingCount;
+            document.getElementById('stat-revenue').innerText = totalRevenue.toLocaleString('vi-VN') + "đ";
+            
+            lucide.createIcons();
+        }
+
+        function updateStatus(id, newStatus) {
+            let bookings = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            bookings = bookings.map(b => b.id === id ? { ...b, status: newStatus } : b);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+            renderAdminTable();
+            showToast('Đã đổi trạng thái thông tin đoàn nghỉ dưỡng thành công!', 'info');
+        }
+
+        // Hộp thoại xác nhận tùy chỉnh (Tránh dùng confirm của hệ thống)
+        let confirmCallback = null;
+
+        function showCustomConfirm(message, onAccept) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-message').innerText = message;
+            modal.classList.remove('hidden');
+            
+            confirmCallback = onAccept;
+        }
+
+        // Gắn sự kiện cho các nút trong Modal Xác Nhận
+        document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            confirmCallback = null;
+        });
+
+        document.getElementById('confirm-accept-btn').addEventListener('click', () => {
+            if (confirmCallback) {
+                confirmCallback();
+            }
+            document.getElementById('confirm-modal').classList.add('hidden');
+            confirmCallback = null;
+        });
+
+        function promptDeleteBooking(id) {
+            showCustomConfirm('Bạn có thật sự chắc chắn muốn xóa vĩnh viễn thông tin đơn đặt Villa này?', () => {
+                let bookings = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                bookings = bookings.filter(b => b.id !== id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+                renderAdminTable();
+                showToast('Hệ thống đã loại bỏ thông tin đoàn khỏi cơ sở dữ liệu!', 'error');
+            });
+        }
+
+        function promptClearAllBookings() {
+            showCustomConfirm('Bạn có chắc chắn muốn dọn sạch toàn bộ danh sách khách đặt phòng để chạy lại dữ liệu mới?', () => {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+                renderAdminTable();
+                showToast('Hệ thống đã dọn sạch toàn bộ cơ sở lưu trữ thành công!', 'error');
+            });
+        }
+    </script>
+</body>
+</html>
